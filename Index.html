@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabin Kumar Ijam | Senior Structural &amp; Hydropower Engineer</title>
+    <meta name="description" content="Portfolio and interactive structural & hydropower engineering calculators by Nabin Kumar Ijam, M.Eng (Civil), with 16+ years of experience in Nepal, Malaysia, Japan, Philippines, and Indonesia.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #090e1a 0%, #0f172a 55%, #0c4a6e 100%);
+            color: #ffffff;
+            padding: 84px 0 92px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--hydro-600);
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+        .hero-grid {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            color: #7dd3fc;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            color: #ffffff;
+            font-size: clamp(2.1rem, 4vw, 3.25rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+        .hero-title span {
+            color: #38bdf8;
+        }
+        .hero-subtitle {
+            color: #cbd5e1;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            margin-bottom: 32px;
+            max-width: 620px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+        .btn-primary-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            background: var(--hydro-600);
+            color: #ffffff !important;
+            font-weight: 600;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+            transition: var(--transition);
+        }
+        .btn-primary-hero:hover {
+            background: var(--hydro-500);
+            transform: translateY(-2px);
+        }
+        .btn-secondary-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff !important;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: var(--transition);
+        }
+        .btn-secondary-hero:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-2px);
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .stat-box strong {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .stat-box span {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        .hero-visual-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+        }
+        .hero-visual-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+        .hero-visual-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 6px 4px;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+        .hero-visual-caption code {
+            color: #38bdf8;
+            font-size: 0.76rem;
+        }
+
+        /* Standard Home Sections */
+        .home-section {
+            padding: 84px 0;
+        }
+        .home-section.alt-bg {
+            background: #ffffff;
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+        .home-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .sec-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 54px;
+        }
+        .sec-kicker {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--hydro-600);
+            background: var(--hydro-50);
+            border: 1px solid #bae6fd;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .sec-header h2 {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            margin-bottom: 12px;
+        }
+        .sec-header p {
+            color: var(--slate-600);
+            font-size: 1.02rem;
+            margin: 0;
+        }
+
+        /* About Split */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .profile-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+        .profile-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .profile-cred {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--hydro-600);
+            font-weight: 600;
+        }
+        .skills-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 26px 0 30px;
+        }
+        .skill-box {
+            display: flex;
+            gap: 14px;
+            padding: 16px;
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .skill-box i {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: var(--hydro-50);
+            color: var(--hydro-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+        .skill-box h4 {
+            font-size: 0.96rem;
+            margin-bottom: 4px;
+        }
+        .skill-box p {
+            font-size: 0.84rem;
+            color: var(--slate-600);
+            margin: 0;
+        }
+
+        /* 3-Column Feature Cards */
+        .cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+        .eng-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .eng-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: #7dd3fc;
+        }
+        .eng-card-body {
+            padding: 26px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .eng-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 14px 0 18px;
+        }
+        .tag-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--slate-100);
+            color: var(--navy-800);
+            font-weight: 500;
+        }
+        .card-link-arrow {
+            margin-top: auto;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Contact Grid */
+        .contact-split {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 36px;
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+        }
+        .contact-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .contact-row i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--hydro-50);
+            color: var(--hydro-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-form-home input,
+        .contact-form-home textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            margin-top: 5px;
+            margin-bottom: 14px;
+        }
+        .contact-form-home textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid, .about-grid, .cards-3, .contact-split {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="nki-home-page">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-pill">
+                    <i class="fas fa-compass-drafting"></i> M.Eng (Civil) • NEC Reg. No. 5549 "A" • JSCE Member
+                </div>
+                <h1 class="hero-title">Precision <span>Structural &amp; Hydropower</span> Engineering Solutions</h1>
+                <p class="hero-subtitle">16+ years of international design and construction leadership across Nepal, Malaysia, Japan, the Philippines, and Indonesia—delivering RCC dams, underground caverns, surge shafts, penstocks, and multi-storey steel &amp; concrete structures.</p>
+                <div class="hero-actions">
+                    <a href="My works.html" class="btn-primary-hero"><i class="fas fa-water"></i> Explore 700+ MW Projects</a>
+                    <a href="Civil Engineering Notes.html" class="btn-secondary-hero"><i class="fas fa-calculator"></i> Open Design Calculators</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <strong>700+ MW</strong>
+                        <span>Combined Hydropower Portfolio</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>16+ Yrs</strong>
+                        <span>Design &amp; Site Supervision</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>35+ Tools</strong>
+                        <span>Interactive Code Calculators</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual-card">
+                <img src="Headworks Mai HP, Ilam.jpg" alt="Mai Hydropower Project Headworks, Ilam, Nepal">
+                <div class="hero-visual-caption">
+                    <span><i class="fas fa-location-dot" style="color:#38bdf8;"></i> Mai Hydropower Headworks, Ilam</span>
+                    <code>IS 456 • BS 8110 • USBR</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="home-section">
+        <div class="home-container">
+            <div class="sec-header">
+                <span class="sec-kicker">Engineer Profile</span>
+                <h2>About Nabin Kumar Ijam</h2>
+                <p>Senior Structural Engineer specializing in large-scale hydropower civil works, rock mechanics, and international building codes.</p>
+            </div>
+            <div class="about-grid">
+                <div class="profile-card">
+                    <img src="unnamed.jpg" alt="Nabin Kumar Ijam - Civil & Hydropower Engineer">
+                    <h3 style="margin-bottom:4px;">Nabin Kumar Ijam</h3>
+                    <div class="profile-cred">Senior Structural Engineer • SMEC Malaysia</div>
+                    <p style="font-size:0.85rem; color:var(--slate-600); margin:12px 0 18px;">M.Eng (Saitama University, Japan — Outstanding Master Thesis Award) • B.E. Civil (IOE Pulchowk Campus)</p>
+                    <a href="CV_Nabin Kumar Ijam.pdf" class="btn-primary-hero" style="width:100%; justify-content:center;"><i class="fas fa-file-pdf"></i> Download Full CV (PDF)</a>
+                </div>
+                <div>
+                    <h3 style="font-size:1.5rem; margin-bottom:14px;">Bridging Hydraulic Theory, Structural Analysis &amp; Field Execution</h3>
+                    <p>Currently serving as Senior Structural Engineer on the <strong>300 MW Nenggiri Hydroelectric Project</strong> in Malaysia (featuring an 88.1 m high main dam and toe powerhouse), I bring over 16 years of progressive experience spanning feasibility studies, detailed structural reinforcement design, and resident site supervision.</p>
+                    <p>My technical practice covers concrete and steel design under <strong>IS 456, IS 800, BS 8110, ACI 318, and Eurocodes</strong>, supported by STAAD.Pro, Phase2 (Rocscience), HEC-RAS, AutoCAD Civil 3D, and custom web-based engineering solvers.</p>
+
+                    <div class="skills-grid-4">
+                        <div class="skill-box">
+                            <i class="fas fa-water"></i>
+                            <div>
+                                <h4>Hydropower Civil Works</h4>
+                                <p>Gravity &amp; RCC dams, intakes, settling basins, headrace tunnels, surge shafts, penstocks, and powerhouses.</p>
+                            </div>
+                        </div>
+                        <div class="skill-box">
+                            <i class="fas fa-building"></i>
+                            <div>
+                                <h4>Structural Design</h4>
+                                <p>Seismic-resistant RC &amp; structural steel buildings, bridges, retaining walls, and heavy foundations.</p>
+                            </div>
+                        </div>
+                        <div class="skill-box">
+                            <i class="fas fa-mountain"></i>
+                            <div>
+                                <h4>Geotechnical &amp; Tunnels</h4>
+                                <p>Hoek-Brown rock mass characterization, underground support lining, and slope/dam stability.</p>
+                            </div>
+                        </div>
+                        <div class="skill-box">
+                            <i class="fas fa-hard-hat"></i>
+                            <div>
+                                <h4>Construction &amp; QA/QC</h4>
+                                <p>Acting Resident Engineer experience, construction drawing issuance, and quality control.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                        <a href="Information.html" class="card-link-arrow">Read Full Biography <i class="fas fa-arrow-right"></i></a>
+                        <span style="color:var(--slate-400);">|</span>
+                        <a href="My background.html" class="card-link-arrow">View Academic &amp; Work Timeline <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Lab Showcase -->
+    <section id="tools" class="home-section alt-bg">
+        <div class="home-container">
+            <div class="sec-header">
+                <span class="sec-kicker">Interactive Engineering Lab</span>
+                <h2>Browser-Based Design Calculators &amp; Notes</h2>
+                <p>Built for practicing civil and hydropower engineers—instant, transparent calculations with MathJax equations and code references.</p>
+            </div>
+            <div class="cards-3">
+                <div class="eng-card">
+                    <div class="eng-card-body">
+                        <div style="width:46px; height:46px; border-radius:10px; background:var(--hydro-50); color:var(--hydro-600); display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:18px;">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <h3>Concrete &amp; Steel Calculators</h3>
+                        <p style="font-size:0.9rem; color:var(--slate-600);">Interactive solvers for RC beams, columns, isolated footings, retaining walls, flat slabs, corbels, bolted brackets, and base plates.</p>
+                        <div class="tag-row">
+                            <span class="tag-chip">IS 456:2000</span>
+                            <span class="tag-chip">BS 8110</span>
+                            <span class="tag-chip">ACI 318</span>
+                            <span class="tag-chip">IS 800:2007</span>
+                        </div>
+                        <a href="Civil Engineering Notes.html" class="card-link-arrow">Launch Structural Calculators <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="eng-card">
+                    <div class="eng-card-body">
+                        <div style="width:46px; height:46px; border-radius:10px; background:var(--hydro-50); color:var(--hydro-600); display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:18px;">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3>Hydropower &amp; Rock Mechanics</h3>
+                        <p style="font-size:0.9rem; color:var(--slate-600);">Specialized tools for ogee spillways, side intakes, settling basins, stilling basins, surge shaft transients, scour depth, and Hoek-Brown criteria.</p>
+                        <div class="tag-row">
+                            <span class="tag-chip">USBR</span>
+                            <span class="tag-chip">IS 7396</span>
+                            <span class="tag-chip">Hoek-Brown</span>
+                            <span class="tag-chip">Hydraulics</span>
+                        </div>
+                        <a href="Civil Engineering Notes.html" class="card-link-arrow">Open Hydropower Tools <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="eng-card">
+                    <div class="eng-card-body">
+                        <div style="width:46px; height:46px; border-radius:10px; background:var(--hydro-50); color:var(--hydro-600); display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:18px;">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <h3>Design Notes &amp; Excel Manuals</h3>
+                        <p style="font-size:0.9rem; color:var(--slate-600);">Step-by-step derivations for tunnel design (Phase2), gravity dam stability, penstock transients, plus downloadable PDF manuals and VBA sheets.</p>
+                        <div class="tag-row">
+                            <span class="tag-chip">Phase2 FEM</span>
+                            <span class="tag-chip">Civil 3D</span>
+                            <span class="tag-chip">Excel VBA</span>
+                            <span class="tag-chip">PDF Guides</span>
+                        </div>
+                        <a href="DesignNotes.html" class="card-link-arrow">Browse Notes &amp; Downloads <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="home-section">
+        <div class="home-container">
+            <div class="sec-header">
+                <span class="sec-kicker">Selected Track Record</span>
+                <h2>Featured Infrastructure &amp; Hydropower Projects</h2>
+                <p>Key hydropower and structural engineering assignments across Malaysia and Nepal.</p>
+            </div>
+            <div class="cards-3">
+                <div class="eng-card">
+                    <img src="Headworks Mai HP, Ilam.jpg" alt="Hydropower Headworks and Dam Design">
+                    <div class="eng-card-body">
+                        <h3>700+ MW Run-of-River &amp; Peaking Hydropower</h3>
+                        <p style="font-size:0.9rem; color:var(--slate-600);">Structural and hydraulic design across Nenggiri HEP (300 MW, Malaysia), Upper Tamor (285 MW), Upper Kalanga (38.46 MW), and Mai HEP (22 MW).</p>
+                        <div class="tag-row">
+                            <span class="tag-chip">RCC &amp; Gravity Dams</span>
+                            <span class="tag-chip">Powerhouse</span>
+                            <span class="tag-chip">Nepal &amp; Malaysia</span>
+                        </div>
+                        <a href="My works.html" class="card-link-arrow">View All 12 Projects <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="eng-card">
+                    <img src="images.jpeg" alt="Structural Steel and Reinforced Concrete Building Design">
+                    <div class="eng-card-body">
+                        <h3>Seismic Steel &amp; RC Building Structures</h3>
+                        <p style="font-size:0.9rem; color:var(--slate-600);">Pioneer in structural steel building design in eastern Nepal, delivering multi-storey commercial and industrial frames under seismic code provisions.</p>
+                        <div class="tag-row">
+                            <span class="tag-chip">IS 800 / Eurocode 3</span>
+                            <span class="tag-chip">Seismic Design</span>
+                            <span class="tag-chip">STAAD.Pro</span>
+                        </div>
+                        <a href="Civil Engineering Notes.html" class="card-link-arrow">Explore Steel Design Tools <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="eng-card">
+                    <img src="Surge Shaft Mai HP, Ilam.jpg" alt="Surge Shaft and Underground Tunnel Structures">
+                    <div class="eng-card-body">
+                        <h3>Underground Tunnels &amp; Surge Shafts</h3>
+                        <p style="font-size:0.9rem; color:var(--slate-600);">Structural reinforcement lining, rock-support interaction analysis, and hydraulic transient modeling for deep shafts and headrace tunnels.</p>
+                        <div class="tag-row">
+                            <span class="tag-chip">Phase2 FEM</span>
+                            <span class="tag-chip">Surge Shaft</span>
+                            <span class="tag-chip">Rock Mechanics</span>
+                        </div>
+                        <a href="Tunneldesign.html" class="card-link-arrow">Read Tunnel Design Notes <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="home-section alt-bg">
+        <div class="home-container">
+            <div class="sec-header">
+                <span class="sec-kicker">Get In Touch</span>
+                <h2>Project Inquiries &amp; Engineering Collaboration</h2>
+                <p>Reach out for structural peer review, hydropower design consultation, or technical discussions.</p>
+            </div>
+            <div class="contact-split">
+                <div>
+                    <h3 style="margin-bottom:20px;">Direct Contact Details</h3>
+                    <div class="contact-row">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong style="display:block; color:var(--navy-900);">Email Addresses</strong>
+                            <a href="mailto:nabin078@gmail.com">nabin078@gmail.com</a><br>
+                            <a href="mailto:ijamnk@gmail.com">ijamnk@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-row">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong style="display:block; color:var(--navy-900);">Phone / WhatsApp</strong>
+                            <span>+977 9841613544 (Nepal)</span><br>
+                            <span>+60 1153438082 (Malaysia)</span>
+                        </div>
+                    </div>
+                    <div class="contact-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong style="display:block; color:var(--navy-900);">Locations</strong>
+                            <span>Kathmandu / Jhapa, Nepal</span><br>
+                            <span>Kuala Lumpur, Malaysia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form-home" id="homeContactForm">
+                    <label for="cName">Your Name</label>
+                    <input type="text" id="cName" placeholder="e.g., Er. Rajesh Sharma" required>
+
+                    <label for="cEmail">Your Email</label>
+                    <input type="email" id="cEmail" placeholder="name@company.com" required>
+
+                    <label for="cSubject">Subject</label>
+                    <input type="text" id="cSubject" placeholder="Structural Review / Hydropower Consultation" required>
+
+                    <label for="cMessage">Message</label>
+                    <textarea id="cMessage" placeholder="Describe your project or inquiry..." required></textarea>
+
+                    <button type="submit" class="btn-primary-hero" style="border:none; cursor:pointer; width:100%; justify-content:center;">
+                        <i class="fas fa-paper-plane"></i> Send Message via Email
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="assets/js/layout.js"></script>
+    <script>
+        document.getElementById('homeContactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('cName').value.trim();
+            const email = document.getElementById('cEmail').value.trim();
+            const subject = document.getElementById('cSubject').value.trim();
+            const message = document.getElementById('cMessage').value.trim();
+            const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+            window.location.href = `mailto:nabin078@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+</body>
+</html>
